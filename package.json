@@ -1,0 +1,22 @@
+{
+  "name": "mango-lantern-qa-takehome",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run db:generate -w @mango-lantern/backend",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w @mango-lantern/backend && npm run build -w @mango-lantern/frontend",
+    "lint": "npm run lint -w @mango-lantern/backend && npm run lint -w @mango-lantern/frontend",
+    "db:generate": "npm run db:generate -w @mango-lantern/backend",
+    "db:reset": "npm run db:reset -w @mango-lantern/backend",
+    "db:seed": "npm run db:seed -w @mango-lantern/backend",
+    "verify:smoke": "node scripts/smoke.mjs",
+    "package:candidate": "node scripts/create-candidate-package.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

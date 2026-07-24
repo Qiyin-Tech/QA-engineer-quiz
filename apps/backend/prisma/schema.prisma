@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model ProductionTask {
+  id           String   @id
+  taskNo       String   @unique
+  songName     String
+  priority     Int
+  status       String
+  assigneeId   String?
+  assigneeName String?
+  dueDate      DateTime
+  lyrics       String   @default("")
+  audioUrl     String   @default("")
+  reviewReason String?
+  reworkRound  Int      @default(0)
+  updatedAt    DateTime @updatedAt
+  createdAt    DateTime @default(now())
+
+  @@index([status])
+  @@index([assigneeId])
+  @@map("production_tasks")
+}
